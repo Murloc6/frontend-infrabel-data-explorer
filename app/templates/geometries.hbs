@@ -1,0 +1,12 @@
+{{page-title "Geometries"}}
+{{outlet}}
+
+<ul>
+  {{#each @model as |geometry|}}
+  <li>
+    {{geometry.uri}} <small>{{geometry.aswkt}}</small>
+  </li>
+  {{else}}
+    <li>No geometries yet</li>
+  {{/each}}
+</ul>
