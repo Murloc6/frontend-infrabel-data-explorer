@@ -1,12 +1,17 @@
 {{page-title "Geometries"}}
-{{outlet}}
 
-<ul>
-  {{#each @model as |geometry|}}
-  <li>
-    {{geometry.uri}} <small>{{geometry.aswkt}}</small>
-  </li>
-  {{else}}
-    <li>No geometries yet</li>
-  {{/each}}
-</ul>
+<h1>Geometries</h1>
+
+<RawDataTable
+  @content={{this.model}}
+  @fields="uri aswkt"
+  @isLoading={{this.isLoadingModel}}
+  @filter={{this.filter}}
+  @sort={{this.sort}}
+  @page={{this.page}}
+  @size={{this.size}}
+  @total={{this.total}}
+  @updateFilter={{fn (mut this.filter)}}
+  @updateSort={{fn (mut this.sort)}}
+  @updatePage={{fn (mut this.page)}}
+  @updatePageSize={{fn (mut this.size)}} />
