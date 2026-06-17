@@ -1,0 +1,15 @@
+{{yield}}
+
+<RawDataTable
+  @content={{@model.model}}
+  @fields={{@attributes}}
+  @isLoading={{@model.isLoadingModel}}
+  @filter={{@model.filter}}
+  @sort={{@model.sort}}
+  @page={{@model.page}}
+  @size={{@model.size}}
+  @total={{@model.total}}
+  @updateFilter={{fn (mut @model.filter)}}
+  @updateSort={{fn (mut @model.sort)}}
+  @updatePage={{fn (mut @model.page)}}
+  @updatePageSize={{fn (mut @model.size)}} />
