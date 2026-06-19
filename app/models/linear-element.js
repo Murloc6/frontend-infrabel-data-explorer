@@ -1,9 +1,7 @@
-import Model, { attr, belongsTo, hasMany } from '@ember-data/model';
+import { attr } from '@ember-data/model';
+import NetElementModel from 'frontend-infrabel-data-explorer/models/net-element';
 
-export default class LinearElementModel extends Model {
+export default class LinearElementModel extends NetElementModel {
   @attr('string') label;
-  @attr('string') uri;
   @attr('string') canonicalUri;
-
-  @belongsTo('geometry', { async: false, inverse: null }) geometries;
 }

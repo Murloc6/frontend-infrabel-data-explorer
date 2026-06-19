@@ -9,4 +9,5 @@ export default class Router extends EmberRouter {
 Router.map(function () {
   this.route('geometries');
   this.route('linear-elements');
+  this.route('net-elements');
 });

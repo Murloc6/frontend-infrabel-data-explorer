@@ -1,0 +1,20 @@
+{{page-title "NetElements"}}
+{{outlet}}
+
+{{page-title "NetElements"}}
+
+<h1>Net Elements</h1>
+
+<div>
+  <Input
+    @type="checkbox"
+    @checked={{readonly this.withGeometry}}
+    onchange={{action  this.changeWithGeometryValue value="target.checked"}}
+  />
+  <span>With geometries ?</span>
+</div>
+
+<DataArray
+  @model={{this}}
+  @attributes="uri constructor.modelName geometries.uri geometries.aswkt"
+/>
