@@ -4,9 +4,17 @@ import DataTableController from 'ember-data-table/controller';
 
 export default class NetElementsController extends DataTableController {
   @tracked withGeometry = false;
+  @tracked onlyValid = false;
+
+  @tracked renderedNetElements = this;
 
   @action
   changeWithGeometryValue(value) {
     this.withGeometry = value;
+  }
+
+  @action
+  changeOnlyValid(value) {
+    this.onlyValid = value;
   }
 }

@@ -7,19 +7,34 @@ export default class NetElementsRoute extends DataTableRoute {
   @service store;
 
   queryParams = merge(
-    { withGeometry: { refreshModel: true } },
+    {
+      withGeometry: { refreshModel: true },
+      onlyValid: { refreshModel: true },
+    },
     this.queryParams,
   );
 
   mergeQueryOptions(params) {
+    if (!params.withGeometry && !params.onlyValid) {
+      params.filter = {};
+      delete params.withGeometry;
+      delete params.onlyValid;
+      return params;
+    }
     if (params.withGeometry) {
       params.filter = {
         ':has:geometries': params.withGeometry,
       };
-    } else {
-      params.filter = {};
+    }
+    if (params.onlyValid) {
+      const now = new Date().toISOString().substring(0, 10); // get only the date part
+      params.filter = {
+        ':lte:begin-validity': now,
+        ':gt:end-validity': now,
+      };
     }
     delete params.withGeometry;
+    delete params.onlyValid;
     return params;
   }
 
@@ -37,7 +52,7 @@ export default class NetElementsRoute extends DataTableRoute {
     if (params.filter) {
       options['filter'] = params.filter;
     }
-    //return this.store.query(this.modelName, options);
+    console.log(options);
     return this.store.query('net-element', options);
   }
 }

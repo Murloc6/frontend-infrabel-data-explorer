@@ -10,11 +10,21 @@
     @type="checkbox"
     @checked={{readonly this.withGeometry}}
     onchange={{action  this.changeWithGeometryValue value="target.checked"}}
+    name="withGeometry"
   />
-  <span>With geometries ?</span>
+  <label for="withGeometry">With geometries ?</label>
+</div>
+<div>
+  <Input
+    @type="checkbox"
+    @checked={{readonly this.onlyValid}}
+    onchange={{action  this.changeOnlyValid value="target.checked"}}
+    name="onlyValid"
+  />
+  <label for="onlyValid">Only valid ?</label>
 </div>
 
 <DataArray
-  @model={{this}}
+  @model={{this.renderedNetElements}}
   @attributes="uri constructor.modelName beginValidity endValidity geometries.uri geometries.aswkt"
 />
