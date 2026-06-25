@@ -25,6 +25,6 @@
 </div>
 
 <DataArray
-  @model={{this.renderedNetElements}}
-  @attributes="uri constructor.modelName beginValidity endValidity geometries.uri geometries.aswkt"
+  @content={{@model}}
+  @attributes="id constructor.modelName beginValidity endValidity geometries.uri geometries.aswkt"
 />

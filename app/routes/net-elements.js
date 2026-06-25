@@ -52,7 +52,6 @@ export default class NetElementsRoute extends DataTableRoute {
     if (params.filter) {
       options['filter'] = params.filter;
     }
-    console.log(options);
     return this.store.query('net-element', options);
   }
 }
