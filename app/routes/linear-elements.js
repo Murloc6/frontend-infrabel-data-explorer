@@ -1,15 +1,14 @@
 import { inject as service } from '@ember/service';
 import DataTableRoute from 'ember-data-table/route';
-import merge from 'lodash/merge';
 
 export default class LinearElementsRoute extends DataTableRoute {
   modelName = 'linear-element';
   @service store;
 
-  queryParams = merge(
-    { withGeometry: { refreshModel: true } },
-    this.queryParams,
-  );
+  queryParams = {
+    withGeometry: { refreshModel: true },
+    ...(this.queryParams || {}),
+  };
 
   mergeQueryOptions(params) {
     if (params.withGeometry) {
@@ -33,7 +32,7 @@ export default class LinearElementsRoute extends DataTableRoute {
       include: 'geometries',
     };
     // TODO: sending an empty filter param to backend returns []
-    merge(options, this.mergeQueryOptions(params));
+    this.mergeQueryOptions(params);
     if (params.filter) {
       options['filter'] = params.filter;
     }
