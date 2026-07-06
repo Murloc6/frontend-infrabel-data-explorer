@@ -1,2 +1,7 @@
 @use "ember-data-table";
 @use "pod-styles";
+
+.net-elements-map.leaflet-container {
+  height: 500px;
+  width: 100%;
+}

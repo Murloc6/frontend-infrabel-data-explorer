@@ -1,8 +1,6 @@
 {{page-title "NetElements"}}
 {{outlet}}
 
-{{page-title "NetElements"}}
-
 <h1>Net Elements</h1>
 
 <div>
@@ -23,6 +21,19 @@
   />
   <label for="onlyValid">Only valid ?</label>
 </div>
+
+<LeafletMap
+  @lat={{this.lat}}
+  @lng={{this.lng}}
+  @zoom={{this.zoom}}
+  class="net-elements-map"
+  as |layers|
+>
+  <layers.tile
+    @url="http://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}.png"
+    @attribution="&copy; OpenStreetMap contributors"
+  />
+</LeafletMap>
 
 <DataArray
   @content={{@model}}
